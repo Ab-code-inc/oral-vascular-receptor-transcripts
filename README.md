@@ -8,9 +8,17 @@ Ab-code-inc. (2026). *Endothelial CALCRL co-expression favours RAMP2 and RAMP3 a
 
 This citation identifies the software. The repository contains the analysis scripts and a synthetic example.
 
-## Discovery cohort
+## Cell annotations and statistical inputs
 
-Gingival cell annotations were supplied by L. Liu and were based on [Liu et al. (2022), *Journal of Dental Research*](https://doi.org/10.1177/00220345221099442). The source series are [GSE164241](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE164241) and [GSE152042](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152042). Selected cell-level counts and grouped detection patterns are supplied in file 16. The full annotated object is not included in the repository or supplementary files.
+Gingival cell annotations for the discovery cohort were supplied by L. Liu and were based on [Liu et al. (2022), *Journal of Dental Research*](https://doi.org/10.1177/00220345221099442). The source series are [GSE164241](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE164241) and [GSE152042](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152042). The full annotated object is not included in the repository or supplementary files.
+
+The statistical checks use three sets of inputs from Supplementary Software (file 16).
+
+- `01_Checks/inputs/endothelial.csv.gz` contains selected per-cell transcript measurements for endothelial cells.
+- `mural_counts/` contains five coded tables of gene counts for individual mural cells.
+- `01_Checks/inputs/class_patterns.csv` contains grouped detection patterns by sample and cell class.
+
+Sample codes in the mural tables are specific to each cohort. Do not match these tables to the endothelial data by row position. Reconstructing the discovery cell assignments requires the original counts and corresponding cell labels.
 
 ## Run the peptide example
 
@@ -43,7 +51,7 @@ python3 -B run.py atlas ../analysis.zip ../atlas-results --refit
 
 **Paired comparisons and assays.** The panel checks 244 indexed tables, regenerates 12 comparisons and calculates donor, threshold, overlap and assay summaries. With `--reference`, it computes two additional endothelial fractions from the discovery counts. Without it, those two rows are explicitly skipped. For GSE283882, the script checks for a unique subset of D2 with the eligible sample count and mural cell total reported in D3, then verifies its event total. The optional `--refit` also recalculates concentration–response fits and matched contrasts.
 
-**Scope.** These workflows start from derived measurements. To reconstruct the discovery cohort, the original counts must be matched to the corresponding cell annotations. The independent depth audit in `vessels/depth` requires source matrices, a sample crosswalk and cell assignments.
+**Scope.** These workflows start from derived measurements. The independent depth audit in `vessels/depth` requires source matrices, a sample crosswalk and cell assignments.
 
 ## Optional solvent sensitivity checks
 
