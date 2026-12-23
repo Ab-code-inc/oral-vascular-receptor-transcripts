@@ -6,7 +6,7 @@ authors:
   - name: "Ab-code-inc"
 date-released: 2026-12-23
 url: "https://github.com/Ab-code-inc/oral-vascular-receptor-transcripts"
-commit: "a13b9542e8d156a0915049255c6d8f8ca114de3b"
+commit: "b1a5fc374ac0db559ec959f066ee3e4c6d7dc10c"
 repository-code: "https://github.com/Ab-code-inc/oral-vascular-receptor-transcripts"
 keywords: ["oral tissues", "vascular biology", "single-cell transcriptomics", "CGRP", "peptide chemistry"]
 license: MIT
