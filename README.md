@@ -1,12 +1,16 @@
 # Endothelial CALCRL co-expression favours RAMP2 and RAMP3 across ten human oral cohorts
 
-Python and R code for analysing transcript co-detection in vascular cells, comparing published receptor assays and checking peptide models. The scripts include aggregate reference values for verification. Input data, structures and study workbooks are supplied separately and remain subject to their original access conditions. Keep inputs and outputs outside this repository.
+Python and R code for analysing transcript co-detection in vascular cells, comparing published receptor assays and checking peptide models. The scripts include aggregate reference values for verification. Input data, structures and study workbooks are supplied separately. Keep inputs and outputs outside this repository.
 
 ## Citation
 
 Ab-code-inc. (2026). *Endothelial CALCRL co-expression favours RAMP2 and RAMP3 across ten human oral cohorts* [Computer software]. GitHub. [Source code](https://github.com/Ab-code-inc/oral-vascular-receptor-transcripts) · [Citation metadata](CITATION.cff) · [Analysis revision `a13b9542`](https://github.com/Ab-code-inc/oral-vascular-receptor-transcripts/tree/a13b9542e8d156a0915049255c6d8f8ca114de3b)
 
-This citation identifies the software. The repository contains the analysis scripts and a synthetic example. The underlying single-cell data and annotated objects are subject to the original providers’ access conditions.
+This citation identifies the software. The repository contains the analysis scripts and a synthetic example.
+
+## Discovery cohort
+
+Gingival cell annotations were supplied by L. Liu and were based on [Liu et al. (2022), *Journal of Dental Research*](https://doi.org/10.1177/00220345221099442). The source series are [GSE164241](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE164241) and [GSE152042](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152042). Selected cell-level counts and grouped detection patterns are supplied in file 16. The full annotated object is not included in the repository or supplementary files.
 
 ## Run the peptide example
 
@@ -29,17 +33,17 @@ The paired analyses and assay checks use the study’s Supplementary Data (file 
 python3 -B run.py panel ../15-Supplementary_Data.zip ../16-Supplementary_Software.zip ../panel-results --refit
 ```
 
-The atlas calculation and two additional discovery fractions require a separate restricted input archive. If authorised, use the supplied `analysis.zip` or the complete reviewer archive as the input. To include the two fractions, add `--reference ../analysis.zip` to the panel command above. To recalculate the atlas, run
+The atlas calculation and two additional discovery fractions use derived inputs supplied separately for confidential review. Either the complete reviewer archive (file 18) or its inner `analysis.zip` can be used. To include the two fractions, add `--reference ../analysis.zip` to the panel command above. To recalculate the atlas, run
 
 ```sh
 python3 -B run.py atlas ../analysis.zip ../atlas-results --refit
 ```
 
-**Atlas.** The program accepts the original and revised analysis archives, either directly or inside the wrapper. It verifies the archive checksum and each input checksum before calculating the tables and results workbook. It runs the code in this repository. Omit `--refit` to use stored gene-level model estimates.
+**Atlas.** The program accepts the current and both earlier analysis archives, either directly or inside the reviewer archive. It verifies the archive checksum and each input checksum before calculating the tables and results workbook. It runs the code in this repository. Omit `--refit` to use stored gene-level model estimates.
 
 **Paired comparisons and assays.** The panel checks 244 indexed tables, regenerates 12 comparisons and calculates donor, threshold, overlap and assay summaries. With `--reference`, it computes two additional endothelial fractions from the discovery counts. Without it, those two rows are explicitly skipped. For GSE283882, the script checks for a unique subset of D2 with the eligible sample count and mural cell total reported in D3, then verifies its event total. The optional `--refit` also recalculates concentration–response fits and matched contrasts.
 
-**Scope.** These workflows start from derived measurements. Reconstructing the original cell annotations and upstream models requires additional source material. The independent depth audit in `vessels/depth` requires source matrices, a sample crosswalk and authorised cell assignments.
+**Scope.** These workflows start from derived measurements. To reconstruct the discovery cohort, the original counts must be matched to the corresponding cell annotations. The independent depth audit in `vessels/depth` requires source matrices, a sample crosswalk and cell assignments.
 
 ## Optional solvent sensitivity checks
 

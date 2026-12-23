@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent
 CORE_HASHES = frozenset((
     "3f9ed96e7650e445f71b749f1ff18d6ae6250cc0e32913e7eeabefb75370e76f",
     "71c04533f9b085b5de741c8f33379ee32731879bf2d4eca8b9ae3cd8bcda7ed9",
+    "ca47668ae334a005ba04b8efa2ebf0be5ba696ecc2e283f6a9dad93e8accb4b4",
 ))
 
 def run(folder, script, *args):
