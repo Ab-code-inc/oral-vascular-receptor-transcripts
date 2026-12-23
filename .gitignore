@@ -1,0 +1,14 @@
+# Keep this repository source-only.
+*
+!*/
+!*.py
+!*.R
+!README.md
+!LICENSE
+!requirements.txt
+!CITATION.cff
+!.gitignore
+.venv/
+venv/
+__pycache__/
+.Rproj.user/

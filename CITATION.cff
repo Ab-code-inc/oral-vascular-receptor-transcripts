@@ -1,0 +1,9 @@
+cff-version: "1.2.0"
+message: "Please cite this software when using the analysis code."
+type: software
+title: "Endothelial CALCRL co-expression favours RAMP2 and RAMP3 across ten human oral cohorts"
+authors:
+  - name: "Ab-code-inc"
+repository-code: "https://github.com/Ab-code-inc/oral-vascular-receptor-transcripts"
+keywords: ["oral tissues", "vascular biology", "single-cell transcriptomics", "CGRP", "peptide chemistry"]
+license: MIT

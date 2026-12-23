@@ -1,0 +1,47 @@
+# Base R. Read-only review of derived contrasts from the external data.
+options(warn=2,stringsAsFactors=FALSE)
+a <- commandArgs(trailingOnly=TRUE)
+if(length(a)!=1)stop("Usage: Rscript --vanilla review.R D5_Additional_source_tables")
+load_csv <- function(name) read.csv(file.path(a[1],paste0(name,'.csv')),check.names=FALSE)
+same <- function(x,y) stopifnot(length(x)==length(y),all(is.finite(x)),all(is.finite(y)),max(abs(x-y))<1e-6)
+x <- load_csv("primary/paired_depth")
+stopifnot(nrow(x)==43, all(x$n_ec>=20), all(x$n_mural>=20), all(x$eligible_ec>0),all(x$eligible_mural>0))
+same(x$ec_restricted-x$mural_restricted,x$restricted)
+z <- aggregate(cbind(raw,restricted,standardised)~group,x,median)
+ref <- load_csv("primary/paired_depth_medians")
+for(k in c("raw","restricted","standardised")) same(z[[k]],ref[[k]][match(z$group,ref$group)])
+stopifnot(all(x$standardised>0),all(x$raw>0),all(x$restricted>0))
+print(z,row.names=FALSE)
+# Equal weighting of studies, after averaging within each study.
+x <- subset(load_csv("oral/20_conditional_counts"),mode=="phenotype")
+stopifnot(nrow(x)==29,length(unique(x$cohort))==3)
+u <- aggregate(cbind(observed3,expected3,excess3)~cohort,x,mean)
+ref <- subset(load_csv("oral/21_conditional_summary"),mode=="phenotype")
+cc <- colMeans(u[-1])
+same(cc,ref$equal_cohort[match(names(cc),ref$metric)])
+print(cc)
+# Trapezoid-weighted response differences at common log concentrations.
+x <- subset(load_csv("vascular/dose_contrasts"),workbook==4 & system=="HUVEC" & perturbation=="none")
+y <- subset(load_csv("vascular/response_area"),workbook==4 & system=="HUVEC" & perturbation=="none")
+stopifnot(nrow(y)==10)
+for(i in seq_len(nrow(y))){
+  w <- subset(x,endpoint==y$endpoint[i] & agonist==y$agonist[i])
+  w <- w[order(w$x_log_M),]
+  h <- w$test_mean-w$reference_mean
+  dx <- diff(w$x_log_M)
+  stopifnot(length(h)==7,all(dx>0))
+  same(sum(dx*(head(h,-1)+tail(h,-1))/2)/sum(dx),y$difference[i])
+}
+print(y[c("endpoint","agonist","difference")],row.names=FALSE)
+# Distinct dental contexts. These are separate studies and do not measure tissue selectivity.
+p <- subset(load_csv("periodontal/GSE173078_differential"),contrast=="Destructive_vs_gingivitis" & family=="receptor_or_ligand")
+stopifnot(nrow(p)==10,sum(p$retained)==7,all(p$BH[p$retained]>=0.05))
+b <- subset(load_csv("periodontal/GSE246769_detection"),gene%in%c("RAMP2","RAMP3") & status=="day9")
+stopifnot(nrow(b)==2,all(b$libraries==8),all(!b$keep))
+same(b$sum_counts[match(c("RAMP2","RAMP3"),b$gene)],c(6,0))
+h <- subset(load_csv("pain/joint_bounds"),visit=="30d" & retention_pct==80 & VRS_drop_at_least==1)
+stopifnot(nrow(h)==2)
+same(h$joint_high,pmin(h$flow_count,h$pain_high))
+same(h$joint_low,pmax(0,h$flow_count+h$pain_low-h$teeth))
+print(h[c("arm","teeth","pain_low","pain_high","joint_low","joint_high")],row.names=FALSE)
+cat("Checked seven testable genes in the ten-gene panel, resorption-series counts and aggregate pain bounds.\n")
