@@ -3,7 +3,10 @@ message: "Please cite this software when using the analysis code."
 type: software
 title: "Endothelial CALCRL co-expression favours RAMP2 and RAMP3 across ten human oral cohorts"
 authors:
-  - name: "Ab-code-inc"
+  - family-names: "Ijaz"
+    given-names: "Abdullah"
+  - family-names: "Osathanon"
+    given-names: "Thanaphum"
 date-released: 2026-12-23
 url: "https://github.com/Ab-code-inc/oral-vascular-receptor-transcripts"
 commit: "b1a5fc374ac0db559ec959f066ee3e4c6d7dc10c"
