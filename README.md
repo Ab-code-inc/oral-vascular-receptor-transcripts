@@ -12,7 +12,7 @@ This citation identifies the software. The repository contains the analysis scri
 
 Gingival cell annotations for the discovery cohort were supplied by L. Liu and were based on [Liu et al. (2022), *Journal of Dental Research*](https://doi.org/10.1177/00220345221099442). The source series are [GSE164241](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE164241) and [GSE152042](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152042). The full annotated object is not included in the repository or supplementary files.
 
-The statistical checks use three sets of inputs from Supplementary Software (file 16).
+The statistical checks use three sets of inputs from Supplementary Software.
 
 - `01_Checks/inputs/endothelial.csv.gz` contains selected per-cell transcript measurements for endothelial cells.
 - `mural_counts/` contains five coded tables of gene counts for individual mural cells.
@@ -35,19 +35,19 @@ The example calculates elemental composition, neutral mass and approximate charg
 
 Install the packages in `requirements.txt` in a Python 3.12 environment. The panel command also requires Rscript. The optional atlas refit was tested with R 4.6.1, edgeR 4.10.7, limma 3.68.5, statmod 1.5.3 and locfit 1.5.9.12. Keep assertions enabled. Run each command from the repository root with a new output directory.
 
-The paired analyses and assay checks use the study’s Supplementary Data (file 15) and Supplementary Software (file 16). Put these ZIP files one directory above the repository or substitute their full paths. Do not extract them for these commands.
+The paired analyses and assay checks use the intact Supplementary Data and Supplementary Software ZIPs. Place one copy of each in the parent directory of the repository. In these shell commands, `*` matches any filename prefix, including an empty one. If the files are elsewhere or have different names, replace each pattern with the full path in quotes.
 
 ```sh
-python3 -B run.py panel ../15-Supplementary_Data.zip ../16-Supplementary_Software.zip ../panel-results --refit
+python3 -B run.py panel ../*Supplementary_Data.zip ../*Supplementary_Software.zip ../panel-results --refit
 ```
 
-The atlas calculation and two additional discovery fractions use derived inputs supplied separately for confidential review. Either the complete reviewer archive (file 18) or its inner `analysis.zip` can be used. To include the two fractions, add `--reference ../analysis.zip` to the panel command above. To recalculate the atlas, run
+The atlas and two additional discovery fractions require the separate **Additional Analyses (Not for Publication)** archive supplied for peer review. To include the two fractions, append `--reference ../*Additional_Analyses_Not_for_Publication.zip` to the panel command. To recalculate the atlas, run the following command with the archive in the same parent directory.
 
 ```sh
-python3 -B run.py atlas ../analysis.zip ../atlas-results --refit
+python3 -B run.py atlas ../*Additional_Analyses_Not_for_Publication.zip ../atlas-results --refit
 ```
 
-**Atlas.** The program accepts the current and both earlier analysis archives, either directly or inside the reviewer archive. It verifies the archive checksum and each input checksum before calculating the tables and results workbook. It runs the code in this repository. Omit `--refit` to use stored gene-level model estimates.
+**Atlas.** Both commands accept either the complete Additional Analyses ZIP or its inner `analysis.zip`. The atlas command supports the current and both earlier versions of `analysis.zip`. It verifies the archive checksum and each input checksum before calculating the tables and results workbook. It runs the code in this repository. Omit `--refit` to use stored gene-level model estimates.
 
 **Paired comparisons and assays.** The panel checks 244 indexed tables, regenerates 12 comparisons and calculates donor, threshold, overlap and assay summaries. With `--reference`, it computes two additional endothelial fractions from the discovery counts. Without it, those two rows are explicitly skipped. For GSE283882, the script checks for a unique subset of D2 with the eligible sample count and mural cell total reported in D3, then verifies its event total. The optional `--refit` also recalculates concentration–response fits and matched contrasts.
 
@@ -55,7 +55,7 @@ python3 -B run.py atlas ../analysis.zip ../atlas-results --refit
 
 ## Optional solvent sensitivity checks
 
-For the study controls, file 15 contains `Table_B6a/control_scores.csv`. Folder `08_Solvent_sensitivity` in file 16 provides the archived snapshots and the instructions for checking them. To use the archived scores with the last two commands below, copy the score file into a new `../control-results` directory and skip the first command.
+Supplementary Data contains `Table_B6a/control_scores.csv`. Folder `08_Solvent_sensitivity` in Supplementary Software provides the archived snapshots and the instructions for checking them. To use the archived scores with the last two commands below, copy the score file into a new `../control-results` directory and skip the first command.
 
 The first command reads existing simulations of two published experimental controls. Re-scoring shared trajectories tests sensitivity to solvent assumptions. It cannot establish a measured affinity, functional response or independent replication.
 
