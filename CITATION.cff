@@ -7,9 +7,9 @@ authors:
     given-names: "Abdullah"
   - family-names: "Osathanon"
     given-names: "Thanaphum"
-date-released: 2026-12-23
+date-released: 2026-12-26
 url: "https://github.com/Ab-code-inc/oral-vascular-receptor-transcripts"
-commit: "b1a5fc374ac0db559ec959f066ee3e4c6d7dc10c"
+commit: "d1397e937aa9223446b33a0a328e1358f0f02628"
 repository-code: "https://github.com/Ab-code-inc/oral-vascular-receptor-transcripts"
 keywords: ["oral tissues", "vascular biology", "single-cell transcriptomics", "CGRP", "peptide chemistry"]
 license: MIT

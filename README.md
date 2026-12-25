@@ -4,7 +4,7 @@ Python and R code for analysing transcript co-detection in vascular cells, compa
 
 ## Citation
 
-Ijaz, A., & Osathanon, T. (2026). *Endothelial CALCRL co-expression favours RAMP2 and RAMP3 across ten human oral cohorts* [Computer software]. GitHub. [Source code](https://github.com/Ab-code-inc/oral-vascular-receptor-transcripts) · [Citation metadata](CITATION.cff) · [Analysis revision `b1a5fc37`](https://github.com/Ab-code-inc/oral-vascular-receptor-transcripts/tree/b1a5fc374ac0db559ec959f066ee3e4c6d7dc10c)
+Ijaz, A., & Osathanon, T. (2026). *Endothelial CALCRL co-expression favours RAMP2 and RAMP3 across ten human oral cohorts* [Computer software]. GitHub. [Source code](https://github.com/Ab-code-inc/oral-vascular-receptor-transcripts) · [Citation metadata](CITATION.cff) · [Analysis revision `d1397e93`](https://github.com/Ab-code-inc/oral-vascular-receptor-transcripts/tree/d1397e937aa9223446b33a0a328e1358f0f02628)
 
 This citation identifies the software. The repository contains the analysis scripts and a synthetic example.
 
