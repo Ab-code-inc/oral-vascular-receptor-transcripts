@@ -53,6 +53,14 @@ python3 -B run.py atlas ../*Additional_Analyses_Not_for_Publication.zip ../atlas
 
 **Scope.** These workflows start from derived measurements. The independent depth audit in `vessels/depth` requires source matrices, a sample crosswalk and cell assignments.
 
+## Ambient RNA sensitivity analysis
+
+Use the two intact supplementary ZIPs to recalculate the endothelial and paired vascular estimates. The optional R refit uses gene-wide matrices and original cell assignments. See [the input specification and checks](ambient/README.md).
+
+```sh
+python3 -B ambient/check.py ../*Supplementary_Data.zip ../*Supplementary_Software.zip ../ambient-results
+```
+
 ## Optional solvent sensitivity checks
 
 Supplementary Data contains `Table_B6a/control_scores.csv`. Folder `08_Solvent_sensitivity` in Supplementary Software provides the archived snapshots and the instructions for checking them. To use the archived scores with the last two commands below, copy the score file into a new `../control-results` directory and skip the first command.
